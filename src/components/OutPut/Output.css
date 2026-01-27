@@ -1,0 +1,7 @@
+.preview {
+  border: 1px solid gray;
+  border-radius: 10px;
+  padding: 10px;
+  background-color: rgb(61, 81, 10);
+  box-shadow: 5px 10px gray;
+}
