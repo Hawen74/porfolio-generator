@@ -4,6 +4,30 @@
   margin: 20px;
 }
 
+.title {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 1400px;
+}
+
+.title p {
+  font-size: 30px;
+}
+
+.title .option {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.title .option .icon {
+  font-size: 60px;
+  cursor: pointer;
+}
+
 .in_out {
   width: 1480px;
   display: grid;

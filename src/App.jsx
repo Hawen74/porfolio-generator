@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import './styles/App.css'
+import { CiCirclePlus } from "react-icons/ci";
 
 import Input from './components/Input/Input.jsx'
 import Output from './components/Output/Output.jsx'
@@ -20,14 +21,19 @@ const App = () => {
 
   return (
     <div className='app'>
-      <h1>PORFOLIO</h1>
+      <div className='title'>
+        <h1>PORFOLIO</h1>
+        <div className='option'>
+                  <p>Choose Template</p>
+                  <CiCirclePlus class="icon" />
+        </div>
+      </div>
 
       <div className='in_out'>
         <Input data={data} setData={setData} />
         <Output data={data} />
         <Temp1 data={data} />
 
-        
       </div>
     </div>
   )
