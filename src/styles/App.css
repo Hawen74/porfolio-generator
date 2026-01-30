@@ -14,6 +14,7 @@
 
 .title p {
   font-size: 30px;
+  color: white;
 }
 
 .title .option {
@@ -26,6 +27,16 @@
 .title .option .icon {
   font-size: 60px;
   cursor: pointer;
+}
+
+.title .option .board {
+  border: 1px solid gray;
+  border-radius: 10px;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
 }
 
 .in_out {
