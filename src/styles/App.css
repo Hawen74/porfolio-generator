@@ -12,6 +12,11 @@
   width: 1400px;
 }
 
+.title .dowload {
+  position: absolute;
+  left: 46%;
+}
+
 .title p {
   font-size: 30px;
   color: white;
@@ -44,4 +49,15 @@
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 40px;
+}
+
+/* Add this new rule */
+.in_out > div {
+  width: 100%;
+  height: 100%;
+}
+
+.template-container {
+  width: 100%;
+  height: 100%;
 }

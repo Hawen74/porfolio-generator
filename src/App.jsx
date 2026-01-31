@@ -1,4 +1,7 @@
-import React, { useState } from 'react'
+import { useRef, useState } from 'react'
+import html2canvas from 'html2canvas'
+import jsPDF from 'jspdf'
+
 import './styles/App.css'
 import { CiCirclePlus } from "react-icons/ci";
 import { FaRegTimesCircle } from "react-icons/fa";
@@ -23,11 +26,27 @@ const App = () => {
   const [data, setData] = useState(userData)
   const [showBoard, setShowBoard] = useState(false);
   const [activeTemp, setActiveTemp] = useState(3);
+  const templateRef = useRef(null)
+
+  const downloadPDF = async () => {
+    const element = templateRef.current
+    const canvas = await html2canvas(element, { scale: 2 })
+
+    const imgData = canvas.toDataURL('image/png')
+    const pdf = new jsPDF('p', 'mm', 'a4')
+
+    const pdfWidth = pdf.internal.pageSize.getWidth()
+    const pdfHeight = (canvas.height * pdfWidth) / canvas.width
+
+    pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight)
+    pdf.save(`portfolio-template-${activeTemp}.pdf`)
+  }
 
   return (
     <div className='app'>
       <div className='title'>
         <h1>PORFOLIO</h1>
+
         <div className='option'>
           {!showBoard && (
             <>
@@ -48,18 +67,26 @@ const App = () => {
                 className='icon'
                 onClick={() => setShowBoard(false)}
               />
+
+              <button className='dowload' onClick={downloadPDF}>
+            Download Template
+          </button>
             </>
           )}
+
+          
         </div>
       </div>
 
       <div className='in_out'>
         <Input data={data} setData={setData} />
         <Output data={data} />
-        
-        {activeTemp === 1 && <Temp1 data={data} />}
-        {activeTemp === 2 && <Temp2 data={data} />}
-        {activeTemp === 3 && <Temp3 data={data} />}
+
+        <div ref={templateRef} className="template-container">
+          {activeTemp === 1 && <Temp1 data={data} />}
+          {activeTemp === 2 && <Temp2 data={data} />}
+          {activeTemp === 3 && <Temp3 data={data} />}
+        </div>
       </div>
     </div>
   )
